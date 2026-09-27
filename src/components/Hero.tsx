@@ -3,17 +3,19 @@ import { ArrowDown, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import avatarImage from "@/assets/samar-asiri-portrait.png";
 import samarCv from "@/assets/samar-amer-asiri-resume.pdf";
+import Freelance from "@/assets/Freelance Work Document.jpg";
 import { useLanguage } from "@/lib/language";
 
 const content = {
   ar: {
     badge: "مرحبًا بكم في موقعي الشخصي",
     name: "سمر عامر عسيري",
-    role: "مهندسة برمجيات | مصممة مواقع | مطورة ويب",
+    role: "مهندسة برمجيات | مصممة مواقع | مطورة ويب مستقلة",
     description:
-      "سمر عامر عسيري مهندسة برمجيات ومصممة مواقع متخصصة في تطوير مواقع ويب احترافية سريعة ومتجاوبة، مع خبرة عملية في تحليل المتطلبات، التطوير، ونشر المشاريع على السيرفر.",
+      "سمر عامر عسيري مهندسة برمجيات ومصممة مواقع متخصصة في تطوير مواقع ويب احترافية وسريعة ومتجاوبة، مع خبرة عملية في تحليل المتطلبات، التصميم، التطوير، ونشر المشاريع على السيرفر. أعمل بشكل مستقل في تقديم خدمات تصميم وتطوير المواقع للأفراد والمنشآت، وحاصلة على وثيقة العمل الحر.",
     contact: "تواصل معي",
     resume: "السيرة الذاتية",
+    "Freelance Work Document": "وثيقة العمل الحر",
     avatarAlt: "سمر عامر عسيري",
   },
   en: {
@@ -24,6 +26,7 @@ const content = {
       "Samar Amer Asiri is a software engineer and web designer with hands-on experience building end-to-end web projects, from requirements analysis and development to deployment on production servers.",
     contact: "Contact Me",
     resume: "Resume",
+    "Freelance Work Document": "Freelance Work Document",
     avatarAlt: "Samar Amer Asiri",
   },
 } as const;
@@ -104,6 +107,19 @@ const Hero = () => {
                   <FileText className={isArabic ? "mr-2 h-4 w-4" : "ml-2 h-4 w-4"} />
                 </a>
               </Button>
+              <Button
+ asChild
+  size="lg"
+  variant="outline"
+  className="shadow-soft border-primary/50 bg-primary/5 hover:bg-primary/15 hover:border-primary"
+>
+  <a href={Freelance} target="_blank" rel="noreferrer">
+    {t["Freelance Work Document"]}
+    <FileText
+      className={isArabic ? "mr-2 h-4 w-4" : "ml-2 h-4 w-4"}
+    />
+  </a>
+</Button>
               <Button
                 onClick={scrollToContact}
                 size="lg"
