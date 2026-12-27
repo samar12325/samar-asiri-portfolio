@@ -313,7 +313,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="space-y-6"
+            className="min-w-0 space-y-6"
           >
             <div className="rounded-xl bg-card p-6 shadow-card">
               <h3 className="mb-6 text-xl font-bold text-foreground">{t.contactInfo}</h3>
@@ -327,10 +327,10 @@ const Contact = () => {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-4 rounded-lg bg-muted/50 p-4 transition-colors hover:bg-muted"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg gradient-primary transition-transform group-hover:scale-105">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg gradient-primary transition-transform group-hover:scale-105">
                       <info.icon className="h-5 w-5 text-primary-foreground" />
                     </div>
-                    <div>
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
                       <p className="text-sm text-muted-foreground">{info.label}</p>
                       <p className="font-medium text-foreground">{info.value}</p>
                     </div>
@@ -341,7 +341,7 @@ const Contact = () => {
 
             <div className="rounded-xl bg-card p-6 shadow-card">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg gradient-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg gradient-primary">
                   <MapPin className="h-5 w-5 text-primary-foreground" />
                 </div>
                 <div>

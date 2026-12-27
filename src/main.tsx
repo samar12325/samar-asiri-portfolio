@@ -1,13 +1,17 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
 import "./index.css";
 
-const savedTheme = window.localStorage.getItem("theme");
-const isDarkTheme = savedTheme ? savedTheme === "dark" : true;
-const savedLanguage = window.localStorage.getItem("language");
+const root = document.getElementById("root")!;
+const app = (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
 
-document.documentElement.classList.toggle("dark", isDarkTheme);
-document.documentElement.lang = savedLanguage === "en" ? "en" : "ar";
-document.documentElement.dir = savedLanguage === "en" ? "ltr" : "rtl";
-
-createRoot(document.getElementById("root")!).render(<App />);
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app);
+} else {
+  createRoot(root).render(app);
+}

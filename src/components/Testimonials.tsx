@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { Award, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import recommendationLetter from "@/assets/digital-health-recommendation-letter-preview.png";
+import recommendationLetter from "@/assets/digital-health-recommendation-letter-preview.webp";
 import recommendationPdf from "@/assets/digital-health-recommendation-letter.pdf";
 import iso9001Certificate from "@/assets/Certificate_QMG-2026-IQE-0019__.pdf";
 import { useLanguage } from "@/lib/language";
@@ -191,6 +191,7 @@ const Testimonials = () => {
 
                 <div className="mb-4 overflow-hidden rounded-lg border border-border/60 bg-muted/40">
                   <img
+                    loading="lazy"
                     src={letter.image}
                     alt={letter.title}
                     className="h-56 w-full object-cover"

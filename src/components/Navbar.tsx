@@ -25,17 +25,9 @@ const navLabels = {
 } as const;
 
 const Navbar = () => {
-  const { isArabic, language, toggleLanguage } = useLanguage();
+  const { isArabic, language } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(() => {
-    const savedTheme = window.localStorage.getItem("theme");
-
-    if (savedTheme) {
-      return savedTheme === "dark";
-    }
-
-    return document.documentElement.classList.contains("dark");
-  });
+  const [isDark, setIsDark] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = navLabels[language];
@@ -50,9 +42,18 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    window.localStorage.setItem("theme", isDark ? "dark" : "light");
-  }, [isDark]);
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    setIsDark(dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Storage may be disabled.
+    }
+  };
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -107,18 +108,19 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <motion.button
-              onClick={toggleLanguage}
+            <motion.a
+              href={isArabic ? "/en" : "/"}
+              hrefLang={isArabic ? "en" : "ar"}
               className="rounded-full bg-muted px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted/80"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
             >
               {isArabic ? "EN" : "AR"}
-            </motion.button>
+            </motion.a>
 
             <motion.button
-              onClick={() => setIsDark(!isDark)}
+              onClick={toggleTheme}
               className="rounded-full bg-muted p-2 transition-colors hover:bg-muted/80"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

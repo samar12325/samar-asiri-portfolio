@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import avatarImage from "@/assets/samar-asiri-portrait.png";
+import avatarImage from "@/assets/samar-asiri-portrait.webp";
 import samarCv from "@/assets/samar-amer-asiri-resume.pdf";
 import Freelance from "@/assets/Freelance Work Document.jpg";
 import { useLanguage } from "@/lib/language";
@@ -67,13 +67,23 @@ const Hero = () => {
             </motion.div>
 
             <motion.h1
-              className="mb-4 text-4xl font-bold text-foreground md:text-5xl lg:text-6xl"
+              className="mb-1 text-4xl font-bold text-foreground md:text-5xl lg:text-6xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
               {t.name}
             </motion.h1>
+            <motion.p
+              lang={isArabic ? "en" : "ar"}
+              dir={isArabic ? "ltr" : "rtl"}
+              className="mb-4 text-sm font-medium text-muted-foreground"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.35 }}
+            >
+              {content[isArabic ? "en" : "ar"].name}
+            </motion.p>
 
             <motion.p
               className="mb-6 text-xl font-semibold text-gradient md:text-2xl"
@@ -149,6 +159,8 @@ const Hero = () => {
                 <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-card">
                   <img
                     src={avatarImage}
+                    width={640}
+                    height={623}
                     alt={t.avatarAlt}
                     className="h-full w-full object-cover"
                   />
