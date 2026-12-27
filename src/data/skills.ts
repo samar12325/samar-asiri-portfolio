@@ -1,0 +1,145 @@
+export const engineering = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "JavaScript",
+  "NestJS",
+  "Node.js",
+  "MySQL",
+  "REST APIs",
+  "HTML",
+  "CSS",
+  "SQL",
+  "Oracle Database",
+  "Git",
+  "GitHub",
+  "Express.js",
+  "Chart.js",
+  "Tailwind CSS",
+];
+export const skillDetails = {
+  ar: {
+    management: {
+      title: "إدارة المشاريع",
+      items: [
+        "تخطيط المشاريع",
+        "تنفيذ المشاريع",
+        "إدارة نطاق المشروع",
+        "دورة حياة المشروع",
+        "إدارة أصحاب المصلحة",
+        "إدارة المهام والجدول الزمني",
+        "تحديد نطاق العمل والوظائف المطلوبة",
+        "تحديد أولويات المتطلبات والمهام",
+        "إدارة طلبات التغيير وإضافة الخصائص",
+        "جمع متطلبات المستخدمين وتحليلها",
+        "التنسيق بين الأقسام",
+        "عرض النظام وجمع الملاحظات",
+        "تقسيم المشروع إلى مراحل ومهام",
+        "تحديد مواعيد الإنجاز ومتابعة التقدم",
+        "تحديث خطة العمل",
+      ],
+    },
+    analysis: {
+      title: "تحليل الأعمال والتحول الرقمي",
+      items: [
+        "تحليل المتطلبات",
+        "متطلبات الأعمال",
+        "إدارة سير العمل",
+        "تحسين الإجراءات",
+        "التحول الرقمي",
+      ],
+    },
+    systems: {
+      title: "تصميم الأنظمة والحوكمة",
+      items: [
+        "التحكم بالوصول حسب الدور (RBAC)",
+        "صلاحيات المستخدم الفردية",
+        "التحكم الهجين بالوصول",
+        "الإدارة المركزية للصلاحيات",
+        "تتبّع مصدر البيانات",
+      ],
+    },
+    design: {
+      title: "تصميم الواجهات وتجربة المستخدم",
+      items: [
+        "Figma",
+        "تصميم واجهات المستخدم",
+        "تصميم تجربة المستخدم",
+        "التصميم المتجاوب",
+        "النماذج الأولية",
+      ],
+    },
+    deployment: {
+      title: "النشر والاستضافة",
+      items: [
+        "نشر تطبيقات الويب",
+        "النشر في بيئة الإنتاج",
+        "تهيئة الخوادم",
+        "إعداد النطاقات",
+      ],
+    },
+  },
+  en: {
+    management: {
+      title: "Project Management",
+      items: [
+        "Project Planning",
+        "Project Execution",
+        "Scope Management",
+        "Project Lifecycle",
+        "Stakeholder Management",
+        "Task & Schedule Management",
+        "Scope Boundaries & Feature Definition",
+        "Requirements & Task Prioritisation",
+        "Change Requests & Feature Additions",
+        "User Requirements Gathering & Analysis",
+        "Cross-Department Coordination",
+        "System Demonstrations & Feedback",
+        "Project Phases & Task Breakdown",
+        "Deadline Setting & Progress Tracking",
+        "Project Plan Updates",
+      ],
+    },
+    analysis: {
+      title: "Business Analysis & Digital Transformation",
+      items: [
+        "Requirements Analysis",
+        "Business Requirements",
+        "Workflow Management",
+        "Process Improvement",
+        "Digital Transformation",
+      ],
+    },
+    systems: {
+      title: "System Design & Governance",
+      items: [
+        "Role-Based Access Control (RBAC)",
+        "User-Specific Permissions",
+        "Hybrid Access Control",
+        "Centralized Access Management",
+        "Data Traceability",
+      ],
+    },
+    design: {
+      title: "UI/UX Design",
+      items: [
+        "Figma",
+        "User Interface Design",
+        "User Experience Design",
+        "Responsive Design",
+        "Prototyping",
+      ],
+    },
+    deployment: {
+      title: "Deployment & Hosting",
+      items: [
+        "Web Application Deployment",
+        "Production Deployment",
+        "Server Environment Configuration",
+        "Domain Configuration",
+      ],
+    },
+  },
+};
+
+export type SkillArea = keyof typeof skillDetails.ar;

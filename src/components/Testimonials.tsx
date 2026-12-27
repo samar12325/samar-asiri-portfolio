@@ -1,219 +1,180 @@
-
-import { motion } from "framer-motion";
-import { Award, FileText } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import recommendationLetter from "@/assets/digital-health-recommendation-letter-preview.webp";
-import recommendationPdf from "@/assets/digital-health-recommendation-letter.pdf";
-import iso9001Certificate from "@/assets/Certificate_QMG-2026-IQE-0019__.pdf";
+import { useEffect, useState, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Award, Building2, Eye, FileBadge } from "lucide-react";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { useLanguage } from "@/lib/language";
+import {
+  certificatePath, experienceCertificates, groups, testimonialContent,
+  volunteeringCertificate, type OpenStudy,
+} from "@/data/certifications";
+import CertificatePreview from "./CertificatePreview";
+import "./credentials.css";
 
-const testimonialContent = {
-  ar: {
-    badge: "الشهادات",
-    title: "شهادات الشكر والتقدير",
-    description:
-      "شهادات تقدير حصلت عليها تقديرًا لمشاركتي ومساهمتي في مشاريع تقنية وصحية وتطوعية.",
-    viewCertificate: "عرض الشهادة",
-    lettersBadge: "خطابات التوصية",
-    lettersTitle: "خطابات التوصية المهنية",
-    lettersDescription:
-      "خطابات توصية رسمية توضح تقييمي المهني خلال فترات التدريب والعمل على مشاريع تقنية داخل بيئات مؤسسية.",
-    viewLetter: "عرض خطاب التوصية",
-    certificates: [
-      {
-        title: "ISO 9001 - شهادة التوعية بنظام إدارة الجودة | QM-Guru Online Academy",
-        pdfLink: iso9001Certificate,
-      },
-      {
-        title: "شهادة شكر - مستشفى الملك عبدالعزيز",
-        pdfLink: "/certificates/king-abdulaziz-hospital.pdf",
-      },
-      {
-        title: "شهادة شكر - وزارة الصحة (التطوع الصحي)",
-        pdfLink: "/certificates/ministry-of-health.pdf",
-      },
-      {
-        title: "شهادة شكر - الإدارة التنفيذية للصحة الرقمية (تجمع مكة الصحي)",
-        pdfLink: "/certificates/makkah-health-cluster.pdf",
-      },
-    ],
-    letters: [
-      {
-        title: "خطاب توصية - مساعد المدير التنفيذي للصحة الرقمية",
-        image: recommendationLetter,
-        pdfLink: recommendationPdf,
-      },
-    ],
-  },
+function Reveal({ children, index = 0 }: {
+  children: ReactNode; index?: number;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 8 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={reduced ? { duration: 0 } : { duration: 0.32, delay: index * 0.045 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-  en: {
-    badge: "Certificates",
-    title: "Certificates of Appreciation & Training",
-    description:
-      "Certificates recognizing my contributions to technical, healthcare, and volunteer-driven projects, alongside professional training.",
-    viewCertificate: "View Certificate",
-    lettersBadge: "Recommendation Letters",
-    lettersTitle: "Professional Recommendation Letters",
-    lettersDescription:
-      "Official recommendation letters reflecting my professional evaluation during training and project work in institutional environments.",
-    viewLetter: "View Recommendation Letter",
-    certificates: [
-      {
-        title:
-          "ISO 9001 – Awareness Training for Employees | QM-Guru Online Academy",
-        pdfLink: iso9001Certificate,
-      },
-      {
-        title: "Certificate of Appreciation - King Abdulaziz Hospital",
-        pdfLink: "/certificates/king-abdulaziz-hospital.pdf",
-      },
-      {
-        title: "Certificate of Appreciation - Ministry of Health",
-        pdfLink: "/certificates/ministry-of-health.pdf",
-      },
-      {
-        title:
-          "Certificate of Appreciation - Digital Health Executive Administration",
-        pdfLink: "/certificates/makkah-health-cluster.pdf",
-      },
-    ],
-    letters: [
-      {
-        title:
-          "Recommendation Letter - Assistant Executive Director of Digital Health",
-        image: recommendationLetter,
-        pdfLink: recommendationPdf,
-      },
-    ],
-  },
-} as const;
-
-const Testimonials = () => {
+function FeaturedAward() {
   const { language } = useLanguage();
   const t = testimonialContent[language];
+  return (
+    <Reveal>
+      <article id="featured-award" tabIndex={-1} className="credential-panel credential-award scroll-mt-24">
+        <p className="credential-meta"><Award size={22} aria-hidden />{t.field}</p>
+        <h3 className="mb-2 mt-5 text-3xl font-semibold leading-tight">{t.place}</h3>
+        <p className="mb-6 text-lg font-medium">{t.competition}</p>
+        <div className="credential-actions">
+          <CertificatePreview doc={volunteeringCertificate}>
+            <button className="credential-action">
+              <Eye size={18} aria-hidden />{t.appreciation}
+            </button>
+          </CertificatePreview>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+function ExperienceCertificates({ openStudy }: { openStudy: OpenStudy }) {
+  const { language } = useLanguage();
+  const t = testimonialContent[language];
+  return (
+    <div className="mt-10">
+      <h3 className="mb-5 text-xl font-semibold sm:text-2xl">{t.experience}</h3>
+      <div className="grid auto-rows-fr gap-5 md:grid-cols-2">
+        {Object.values(experienceCertificates).map((doc, index) => (
+          <Reveal key={doc.id} index={index}>
+            <article className="credential-panel credential-card relative h-full">
+              <div className="credential-body">
+                <div className="credential-thumbnail">
+                  <img src={certificatePath(doc, "jpg")} loading="lazy" decoding="async" alt="" />
+                </div>
+                <div>
+                  <p className="credential-meta">
+                    <FileBadge size={20} aria-hidden />{t.type}
+                  </p>
+                  <h4 className="my-2 text-xl font-semibold leading-snug">{doc.project[language]}</h4>
+                  <p className="credential-meta">
+                    <Building2 className="size-5 shrink-0" aria-hidden />{t.issuer}
+                  </p>
+                </div>
+              </div>
+              <div className="credential-actions">
+                <CertificatePreview doc={doc}>
+                  <button
+                    aria-label={`${t.preview} — ${doc.project[language]}`}
+                    className="credential-preview credential-action"
+                  >
+                    <Eye aria-hidden size={18} />{t.preview}
+                  </button>
+                </CertificatePreview>
+                <button
+                  className="credential-link relative z-10"
+                  aria-label={`${t.project} — ${doc.project[language]}`}
+                  aria-haspopup="dialog"
+                  onClick={(event) => openStudy(doc.study, event.currentTarget)}
+                >
+                  {t.project}<ArrowUpRight aria-hidden className="size-5 rtl:-scale-x-100" />
+                </button>
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DocumentGroups() {
+  const { language, isArabic } = useLanguage();
+  const [expanded, setExpanded] = useState<string[]>([]);
+
+  useEffect(() => {
+    function revealGroup() {
+      const id = window.location.hash.slice(1);
+      if (groups.some((group) => group.id === id)) {
+        setExpanded((current) => current.includes(id) ? current : [...current, id]);
+      }
+    }
+    revealGroup();
+    window.addEventListener("hashchange", revealGroup);
+    return () => window.removeEventListener("hashchange", revealGroup);
+  }, []);
+
+  function changeGroups(next: string[]) {
+    setExpanded(next);
+    // Clear a collapsed group's fragment so following the same link reopens it.
+    const { hash, pathname, search } = window.location;
+    const id = hash.slice(1);
+    if (expanded.includes(id) && !next.includes(id)) {
+      window.history.replaceState(window.history.state, "", pathname + search);
+    }
+  }
 
   return (
-    <section id="testimonials" className="py-20 md:py-32">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
-        >
-          <span className="mb-4 inline-block rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-            {t.badge}
-          </span>
+    <Accordion
+      type="multiple"
+      value={expanded}
+      onValueChange={changeGroups}
+      dir={isArabic ? "rtl" : "ltr"}
+      className="grid content-start gap-2.5"
+    >
+      {groups.map(({ id, icon: Icon, docs, ...title }, index) => (
+        <Reveal key={id} index={index}>
+          <AccordionItem id={id} value={id} className="credential-panel scroll-mt-24 px-4 sm:px-5">
+            <AccordionTrigger className="min-h-16 gap-3 rounded-lg py-3 text-start text-base font-semibold hover:no-underline">
+              <span className="shrink-0">
+                <Icon aria-hidden size={22} />
+              </span>
+              <span className="flex-1">{title[language]}</span>
+              <span className="credential-secondary text-sm font-medium tabular-nums">{docs.length}</span>
+            </AccordionTrigger>
+            <AccordionContent>
+              {docs.map((doc) => (
+                <CertificatePreview key={doc.id} doc={doc}>
+                  <button className="flex w-full items-center gap-3 border-t px-1 py-4 text-start text-base font-medium leading-relaxed hover:underline focus-visible:-outline-offset-2">
+                    <img className="h-14 w-16 shrink-0 rounded border object-contain" loading="lazy" alt="" src={certificatePath(doc, "jpg")} />
+                    <span className="flex-1">{doc[language]}</span>
+                    <Eye className="size-5 shrink-0" aria-hidden />
+                  </button>
+                </CertificatePreview>
+              ))}
+            </AccordionContent>
+          </AccordionItem>
+        </Reveal>
+      ))}
+    </Accordion>
+  );
+}
 
-          <h2 className="text-3xl font-bold text-foreground md:text-4xl">
-            {t.title}
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            {t.description}
-          </p>
-        </motion.div>
-
-        <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
-          {t.certificates.map((certificate, index) => (
-            <motion.div
-              key={`${certificate.title}-${index}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="rounded-xl bg-card p-6 shadow-card transition-shadow duration-300 hover:shadow-elevated"
-            >
-              <div className="mb-6 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <Award className="h-6 w-6 text-primary" />
-                </div>
-
-                <h4 className="font-semibold text-foreground">
-                  {certificate.title}
-                </h4>
-              </div>
-
-              <Button variant="outline" className="w-full" asChild>
-                <a
-                  href={certificate.pdfLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t.viewCertificate}
-                </a>
-              </Button>
-            </motion.div>
-          ))}
+export default function Testimonials({ openStudy }: { openStudy: OpenStudy }) {
+  const { language } = useLanguage();
+  const t = testimonialContent[language];
+  return (
+    <section id="testimonials" className="credentials py-16 md:py-20" aria-labelledby="credentials-title">
+      <div className="mx-auto max-w-6xl px-4">
+        <header className="mb-8">
+          <h2 id="credentials-title" className="text-balance text-3xl font-semibold leading-tight md:text-4xl">{t.title}</h2>
+          <p className="credential-secondary mt-3 text-lg">{t.description}</p>
+        </header>
+        <div className="grid items-start gap-5 md:grid-cols-2">
+          <FeaturedAward />
+          <DocumentGroups />
         </div>
-
-        <div className="mt-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mb-12 text-center"
-          >
-            <span className="mb-4 inline-block rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-              {t.lettersBadge}
-            </span>
-
-            <h3 className="text-2xl font-bold text-foreground md:text-3xl">
-              {t.lettersTitle}
-            </h3>
-
-            <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              {t.lettersDescription}
-            </p>
-          </motion.div>
-
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            {t.letters.map((letter, index) => (
-              <motion.div
-                key={`${letter.title}-${index}`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="rounded-xl bg-card p-6 shadow-card transition-shadow duration-300 hover:shadow-elevated"
-              >
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <FileText className="h-6 w-6 text-primary" />
-                  </div>
-
-                  <h4 className="font-semibold text-foreground">
-                    {letter.title}
-                  </h4>
-                </div>
-
-                <div className="mb-4 overflow-hidden rounded-lg border border-border/60 bg-muted/40">
-                  <img
-                    loading="lazy"
-                    src={letter.image}
-                    alt={letter.title}
-                    className="h-56 w-full object-cover"
-                  />
-                </div>
-
-                <Button variant="outline" className="w-full" asChild>
-                  <a
-                    href={letter.pdfLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.viewLetter}
-                  </a>
-                </Button>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <ExperienceCertificates openStudy={openStudy} />
       </div>
     </section>
   );
-};
-
-export default Testimonials;
+}

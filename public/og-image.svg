@@ -1,26 +1,39 @@
-<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#081C1B"/>
-  <rect x="36" y="36" width="1128" height="558" rx="28" fill="url(#paint0_linear)"/>
-  <circle cx="950" cy="170" r="140" fill="#99F6E4" fill-opacity="0.12"/>
-  <circle cx="1060" cy="500" r="180" fill="#5EEAD4" fill-opacity="0.10"/>
-  <circle cx="160" cy="120" r="110" fill="#CCFBF1" fill-opacity="0.08"/>
-  <text x="90" y="220" fill="#CCFBF1" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="4">
-    PORTFOLIO
-  </text>
-  <text x="90" y="330" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700">
-    Samar Asiri
-  </text>
-  <text x="90" y="410" fill="#D1FAE5" font-family="Arial, Helvetica, sans-serif" font-size="38">
-    Software Engineer and Web Developer
-  </text>
-  <text x="90" y="490" fill="#A7F3D0" font-family="Arial, Helvetica, sans-serif" font-size="30">
-    Fast, responsive websites and modern web systems
-  </text>
-  <rect x="90" y="534" width="260" height="18" rx="9" fill="#14B8A6"/>
-  <defs>
-    <linearGradient id="paint0_linear" x1="90" y1="70" x2="1130" y2="560" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0F766E"/>
-      <stop offset="1" stop-color="#134E4A"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#101833"/>
+<g font-family="Arial,sans-serif">
+<text x="74" y="154" font-size="30" fill="#bbbaff">سمر عامر عسيري</text>
+<text x="70" y="259" font-size="74" font-weight="bold" fill="white">Samar Amer Asiri</text>
+<path d="M75 311h112" stroke="#9479ff" stroke-width="8"/>
+<g font-size="38" fill="#e0e6ff">
+<text x="74" y="392">Technical Project Management</text>
+<text x="74" y="450">Software Engineering</text>
+<text x="74" y="508">Digital Transformation</text></g></g>
+<svg xmlns="http://www.w3.org/2000/svg" x="670" y="115" width="520" height="390" viewBox="0 0 640 480" fill="none">
+<defs>
+<linearGradient id="panel" x2="1" y2="1"><stop stop-color="#28396b"/><stop offset="1" stop-color="#131933"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#749aff"/><stop offset="1" stop-color="#ba90ff"/></linearGradient>
+<g id="task"><rect width="122" height="51" rx="9" fill="#354675"/><circle cx="17" cy="16" r="5" fill="currentColor"/><path d="M31 16h67M15 33h52" stroke="#c8d5ff" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<circle cx="320" cy="240" r="226" fill="#8875ff" opacity=".12"/>
+<circle cx="320" cy="240" r="218" stroke="#9b94ff" stroke-dasharray="4 9"/>
+<rect x="74" y="56" width="492" height="355" rx="25" fill="url(#panel)" stroke="#8498ed" stroke-width="2"/>
+<path d="M75 103h490" stroke="#6676af"/>
+<g fill="#b1bdff"><circle cx="103" cy="80" r="5"/><circle cx="120" cy="80" r="5"/><circle cx="137" cy="80" r="5"/></g>
+<g stroke-linecap="round" stroke-width="7">
+<path d="M122 132h65" stroke="#80adff"/><path d="M261 132h65" stroke="#ca98ff"/><path d="M400 132h65" stroke="#77e0d4"/>
+</g>
+<use href="#task" x="119" y="150" color="#80adff"/><use href="#task" x="119" y="211" color="#80adff"/>
+<use href="#task" x="258" y="150" color="#ca98ff"/><use href="#task" x="397" y="150" color="#77e0d4"/>
+<use href="#task" x="397" y="211" color="#77e0d4"/>
+<path d="M269 235h98m-10-10 10 10-10 10" stroke="#b0aaff" stroke-width="3" stroke-dasharray="6 4"/>
+<g stroke="#556398"><path d="M110 293h420M110 320h420M110 347h420M110 374h420M162 284v105M231 284v105M300 284v105M369 284v105"/></g>
+<path d="M127 307h99m-16 27h106m-21 27h80" stroke="url(#accent)" stroke-width="13" stroke-linecap="round"/>
+<rect x="425" y="288" width="181" height="144" rx="20" fill="#edefff" stroke="#afa5ff" stroke-width="2"/>
+<path d="M454 405v-31h20v31zm34 0v-58h20v58zm34 0v-45h20v45zm34 0v-81h20v81z" fill="url(#accent)"/>
+<path d="m457 351 39-26 34 10 39-28" stroke="#5643be" stroke-width="5" stroke-linecap="round"/>
+<rect x="22" y="183" width="113" height="94" rx="21" fill="#654bcc" stroke="#baaaff" stroke-width="2"/>
+<path d="m60 215-15 15 15 15m35-30 15 15-15 15m-11-38-13 46" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="526" cy="75" r="42" fill="#8366eb" stroke="#cabfff" stroke-width="3"/>
+<path d="m507 75 13 13 25-27" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
 </svg>

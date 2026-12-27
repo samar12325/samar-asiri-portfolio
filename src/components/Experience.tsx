@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
-import { Briefcase, Calendar } from "lucide-react";
+import { Briefcase, Calendar, FileBadge } from "lucide-react";
 import { useLanguage } from "@/lib/language";
+
+import CertificatePreview from "./CertificatePreview";
+import { experienceCertificates } from "@/data/certifications";
 
 const experienceContent = {
   ar: {
@@ -21,6 +24,7 @@ const experienceContent = {
       {
         title: "متدربة تطوير ويب (Full-Stack)",
         company: "تدريب عملي",
+        certificates: Object.values(experienceCertificates),
         period: "يوليو 2025 - نوفمبر 2025",
         description: "العمل على 3 مشاريع ويب متكاملة من التحليل وحتى الإطلاق.",
         achievements: [
@@ -50,6 +54,7 @@ const experienceContent = {
       {
         title: "Full-Stack Web Development Trainee",
         company: "Practical Training",
+        certificates: Object.values(experienceCertificates),
         period: "July 2025 - November 2025",
         description: "Worked on 3 complete web projects from analysis through launch.",
         achievements: [
@@ -130,6 +135,18 @@ const Experience = () => {
                     </li>
                   ))}
                 </ul>
+                {"certificates" in exp && (
+                  <div className="mt-5 grid gap-2 border-t pt-4">
+                    {exp.certificates.map((doc) => (
+                      <CertificatePreview key={doc.id} doc={doc}>
+                        <button className="flex items-center gap-2 rounded-lg py-2 text-start font-semibold text-primary hover:underline">
+                          <FileBadge className="size-5 shrink-0" aria-hidden />
+                          {doc[language]}
+                        </button>
+                      </CertificatePreview>
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

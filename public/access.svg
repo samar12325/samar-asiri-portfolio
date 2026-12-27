@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+<defs><radialGradient id="bg"><stop stop-color="#473794"/><stop offset="1" stop-color="#141d41"/></radialGradient></defs>
+<rect width="480" height="320" fill="url(#bg)"/>
+<g stroke="#adacff"><circle cx="240" cy="160" r="139" stroke-dasharray="4 8"/><circle cx="240" cy="160" r="111" opacity=".4"/>
+<path d="M91 88h56l45 45m-101 99h56l45-45m197-99h-56l-45 45m101 99h-56l-45-45" stroke-width="3"/></g>
+<g id="person" stroke-width="4" stroke="#cecaff"><circle cx="91" cy="88" r="33" fill="#263565"/><circle cx="91" cy="81" r="9"/><path d="M74 105q17-23 34 0"/></g>
+<use href="#person" y="144"/><use href="#person" x="298"/><use href="#person" x="298" y="144"/>
+<path d="M240 67q36 27 72 27v64q0 57-72 95-72-38-72-95V94q36 0 72-27Z" fill="#6956d4" stroke="#cccaff" stroke-width="5"/>
+<path d="M218 156v-21a22 22 0 0 1 44 0v21" stroke="white" stroke-width="9"/><rect x="205" y="148" width="70" height="52" rx="10" fill="white"/><circle cx="240" cy="171" r="7" fill="#443799"/><path d="M240 171v13" stroke="#443799" stroke-width="6"/>
+</svg>

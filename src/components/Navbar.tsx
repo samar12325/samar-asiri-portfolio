@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Moon, Sun, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import "./hero.css";
 import { useLanguage } from "@/lib/language";
 
 const navLabels = {
@@ -11,6 +11,7 @@ const navLabels = {
     { href: "#experience", label: "الخبرات" },
     { href: "#projects", label: "المشاريع" },
     { href: "#testimonials", label: "الشهادات" },
+    { href: "#insights", label: "المقالات" },
     { href: "#contact", label: "تواصل" },
   ],
   en: [
@@ -19,163 +20,157 @@ const navLabels = {
     { href: "#skills", label: "Skills" },
     { href: "#experience", label: "Experience" },
     { href: "#projects", label: "Projects" },
-    { href: "#testimonials", label: "Certificates" },
+    { href: "#testimonials", label: "Certifications" },
+    { href: "#insights", label: "Insights" },
     { href: "#contact", label: "Contact" },
   ],
 } as const;
 
-const Navbar = () => {
+export default function Navbar() {
   const { isArabic, language } = useLanguage();
-  const [isScrolled, setIsScrolled] = useState(false);
+  const links = navLabels[language];
+  const [active, setActive] = useState("#hero");
   const [isDark, setIsDark] = useState(true);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  const navLinks = navLabels[language];
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
+    const sections = links.map(({ href }) => document.querySelector(href));
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    let frame = 0;
 
-  const toggleTheme = () => {
+    function updateSection() {
+      frame = 0;
+      const marker = Math.max(88, window.innerHeight * 0.28);
+      let current = "#hero";
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= marker) {
+          current = links[index].href;
+        }
+      });
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      setActive(atEnd ? "#contact" : current);
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateSection);
+    }
+
+    function closeMenu() {
+      setOpen(false);
+    }
+
+    updateSection();
+    desktop.addEventListener("change", closeMenu);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      desktop.removeEventListener("change", closeMenu);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [links]);
+
+  useEffect(() => {
+    if (!open) return;
+    function closeOutside(event: PointerEvent) {
+      if (!nav.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [open]);
+
+  function toggleTheme() {
     const dark = document.documentElement.classList.toggle("dark");
     setIsDark(dark);
     try {
       localStorage.setItem("theme", dark ? "dark" : "light");
     } catch {
-      // Storage may be disabled.
+      // Keep the selected theme for this page when storage is disabled.
     }
-  };
+  }
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
+  function navigate(href: string) {
+    const section = document.querySelector<HTMLElement>(href);
+    if (!section) return;
+    setOpen(false);
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView();
+  }
 
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-
-    setIsMobileMenuOpen(false);
-  };
+  const navigation = links.map(({ href, label }) => (
+    <a
+      key={href}
+      href={href}
+      aria-current={active === href ? "location" : undefined}
+      onClick={(event) => {
+        event.preventDefault();
+        navigate(href);
+      }}
+    >
+      {label}
+    </a>
+  ));
 
   return (
     <nav
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-card/95 backdrop-blur-md shadow-soft" : "bg-transparent"
-      }`}
+      ref={nav}
+      className="portfolio-nav"
+      aria-label={isArabic ? "التنقل الرئيسي" : "Main navigation"}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between md:h-20">
-          <motion.a
-            href="#hero"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("#hero");
-            }}
-            className="text-xl font-bold text-gradient md:text-2xl"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+      <div className="nav-bar">
+        <a
+          href="#hero"
+          className="nav-brand"
+          onClick={(event) => {
+            event.preventDefault();
+            navigate("#hero");
+          }}
+        >
+          {isArabic ? "سمر عسيري" : "Samar Asiri"}
+        </a>
+        <div className="nav-desktop hidden lg:flex">{navigation}</div>
+        <div className="nav-controls">
+          <a
+            href={isArabic ? "/en" : "/"}
+            hrefLang={isArabic ? "en" : "ar"}
+            aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
           >
-            {isArabic ? "سمر عسيري" : "Samar Asiri"}
-          </motion.a>
-
-          <div className="hidden items-center gap-8 md:flex">
-            {navLinks.map((link, index) => (
-              <motion.a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.href);
-                }}
-                className="group relative text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-              >
-                {link.label}
-                <span className="absolute -bottom-1 start-0 h-0.5 w-0 bg-primary transition-all duration-300 group-hover:w-full" />
-              </motion.a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <motion.a
-              href={isArabic ? "/en" : "/"}
-              hrefLang={isArabic ? "en" : "ar"}
-              className="rounded-full bg-muted px-3 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-muted/80"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label={isArabic ? "Switch to English" : "التبديل إلى العربية"}
-            >
-              {isArabic ? "EN" : "AR"}
-            </motion.a>
-
-            <motion.button
-              onClick={toggleTheme}
-              className="rounded-full bg-muted p-2 transition-colors hover:bg-muted/80"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label={isArabic ? "تبديل الوضع" : "Toggle theme"}
-            >
-              {isDark ? (
-                <Sun className="h-5 w-5 text-foreground" />
-              ) : (
-                <Moon className="h-5 w-5 text-foreground" />
-              )}
-            </motion.button>
-
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="rounded-lg p-2 transition-colors hover:bg-muted md:hidden"
-              aria-label={isArabic ? "القائمة" : "Menu"}
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6 text-foreground" />
-              ) : (
-                <Menu className="h-6 w-6 text-foreground" />
-              )}
-            </button>
-          </div>
+            {isArabic ? "EN" : "AR"}
+          </a>
+          <button type="button" onClick={toggleTheme} aria-label={isArabic ? "تبديل الوضع" : "Toggle theme"}>
+            {isDark ? <Sun size={19} aria-hidden /> : <Moon size={19} aria-hidden />}
+          </button>
+          <button
+            ref={toggle}
+            type="button"
+            id="menu-toggle"
+            className="lg:hidden"
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            aria-label={isArabic ? "القائمة" : "Menu"}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+          </button>
         </div>
       </div>
-
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="border-t border-border bg-card/95 backdrop-blur-md md:hidden"
-          >
-            <div className="container mx-auto flex flex-col gap-2 px-4 py-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
-                  className="rounded-lg px-4 py-3 text-foreground transition-colors hover:bg-muted"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div id="mobile-navigation" className="nav-mobile lg:hidden" hidden={!open}>
+        {navigation}
+      </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

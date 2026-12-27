@@ -9,20 +9,18 @@ const pages = [
     lang: "ar",
     dir: "rtl",
     name: "سمر عامر عسيري",
-    title: "سمر عامر عسيري | Samar Asiri - مهندسة برمجيات ومصممة مواقع",
-    description: "الموقع الشخصي لسمر عامر عسيري (Samar Asiri)، مهندسة برمجيات ومطورة ويب Full-Stack في مكة المكرمة. تعرّف على مشاريعها وخبراتها وشهاداتها وطرق التواصل.",
   },
   {
     path: "/en",
     lang: "en",
     dir: "ltr",
     name: "Samar Amer Asiri",
-    title: "Samar Asiri | سمر عسيري - Software Engineer & Web Designer",
-    description: "Official website of Samar Amer Asiri (سمر عامر عسيري), a software engineer and full-stack web developer in Makkah, Saudi Arabia. See her projects, experience and contact details.",
   },
 ];
 
-function metadata({ path, lang, name, title, description }) {
+function metadata({ path, lang, name }) {
+  const title = template.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&");
+  const description = template.match(/<meta name="description" content="([^"]+)"/)[1];
   const url = new URL(path, home).href;
   const image = home + "og-image.png";
   const website = { "@id": home + "#website" };
@@ -43,6 +41,7 @@ function metadata({ path, lang, name, title, description }) {
         alternateName: ["سمر عامر عسيري", "سمر عسيري", "Samar Amer Asiri", "Samar Asiri"]
           .filter((alias) => alias !== name),
         jobTitle: "Software Engineer",
+        knowsAbout: ["Technical Project Management", "Software Engineering", "Digital Transformation", "Healthcare IT", "UI/UX Design"],
         address: { "@type": "PostalAddress", addressLocality: "Makkah", addressCountry: "SA" },
         sameAs: ["https://www.linkedin.com/in/samaramerasiri", "https://github.com/samar12325"],
       },
@@ -51,7 +50,7 @@ function metadata({ path, lang, name, title, description }) {
 
   const escapedTitle = title.replaceAll("&", "&amp;");
   return `<title>${escapedTitle}</title>
-    <meta name="description" content="${description}" />
+
     <link rel="canonical" href="${url}" />
     <link rel="alternate" hreflang="ar" href="${home}" />
     <link rel="alternate" hreflang="en" href="${home}en" />
@@ -77,7 +76,7 @@ for (const page of pages) {
   const content = render(page.path);
   const html = template
     .replace('lang="ar" dir="rtl"', `lang="${page.lang}" dir="${page.dir}"`)
-    .replace("<title>Samar Asiri</title>", () => metadata(page))
+    .replace(/<title>.*?<\/title>/, () => metadata(page))
     .replace('<div id="root"></div>', () => `<div id="root">${content}</div>`);
 
   if (!html.includes(`>${page.name}</h1>`) || !html.includes('type="application/ld+json"')) {
