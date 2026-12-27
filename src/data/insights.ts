@@ -33,12 +33,12 @@ export const access = {
 };
 export const insightLabels = {
   ar: {
-    title: "رؤى وتجارب مهنية",
+    title: "ما وراء القرارات التقنية",
     read: "قراءة المقال",
     link: "المنشور على LinkedIn",
   },
   en: {
-    title: "Professional Insights",
+    title: "Behind Technical Decisions",
     read: "Read article",
     link: "View on LinkedIn",
   },
@@ -67,10 +67,10 @@ export const articles: Article[] = [
     publishedAt: null,
     content: {
       ar: {
-        title: "التحكم الهجين بالوصول في نظام إدارة بلاغات 937",
+        title: "كيف تمنح موظفًا صلاحية إضافية دون المساس بصلاحيات الآخرين؟",
         category: "إدارة المشاريع التقنية / حوكمة تقنية المعلومات",
         description:
-          "كيف نمنح مستخدمًا صلاحية إضافية دون توسيع صلاحيات جميع زملائه؟",
+          "تجربة في تصميم نموذج صلاحيات هجين لنظام إدارة بلاغات 937.",
         paragraphs: [
           "في نظام بلاغات 937 بمستشفى الملك عبدالعزيز، كان تحديد من يستطيع الوصول إلى المعلومة جزءًا من تحليل سير العمل. بدأت بتحديد المهام المشتركة بين شاغلي الدور الواحد، ثم النظر في المهام التي تخصّ مستخدمًا بعينه.",
           "يوضح الفرق بين الدور والمستخدم سبب اختيار النموذج الهجين. إذا احتاج شخص إلى مهمة إضافية، فإن تعديل الدور يمنحها لكل من يشغله. يتيح المنح الفردي لمدير النظام حصرها في الشخص المعني.",
@@ -78,10 +78,10 @@ export const articles: Article[] = [
         ],
       },
       en: {
-        title: "Hybrid Access Control in the 937 Complaint Management System",
+        title: "How Can You Grant Extra Access Without Changing Everyone Else’s Permissions?",
         category: "Technical Project Management / IT Governance",
         description:
-          "How can one person take on an extra responsibility without extending access to everyone in the same role?",
+          "A practical look at hybrid access control in the 937 complaint management system.",
         paragraphs: [
           "In the 937 system at King Abdulaziz Hospital, defining access was part of understanding the workflow. I started with the tasks shared by people in the same role and considered which responsibilities could vary by individual.",
           "Changing a role to accommodate one extra task gives that ability to every member of the role. A hybrid model keeps shared permissions together and lets the system administrator grant the extra permission directly to the person who needs it.",

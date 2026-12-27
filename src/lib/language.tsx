@@ -7,7 +7,7 @@ const LanguageContext = createContext<Language | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
-  const language = pathname === "/en" || pathname === "/en/" ? "en" : "ar";
+  const language = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "ar";
 
   useEffect(() => {
     document.documentElement.lang = language;
